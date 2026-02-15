@@ -1,0 +1,13 @@
+# Gradient-Weighted Merging (GWM)
+# Merge two LoRA-adapted models using gradient magnitudes as weights
+
+base_model: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+model_a_checkpoint: "checkpoints/gsm8k_lora"
+model_b_checkpoint: "checkpoints/commonsense_lora"
+gradient_state_a: "checkpoints/gsm8k_lora/grad_state.pt"
+gradient_state_b: "checkpoints/commonsense_lora/grad_state.pt"
+
+scaling_factor_lambda: 1.0
+top_k_selective: null  # null = full merge; int = merge only top-k critical params
+epsilon: 1.0e-8
+seed: 42
