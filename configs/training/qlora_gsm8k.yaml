@@ -1,0 +1,37 @@
+# QLoRA fine-tuning for GSM8K (Drafter-style)
+# Same as minor project: rank 16, alpha 32, 3 epochs, AdamW 8-bit
+
+base_model: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+dataset: "gsm8k"
+dataset_config: "main"
+
+# QLoRA
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+quantization: "4bit"  # NF4
+
+# Training
+epochs: 3
+batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 2.0e-4
+lr_scheduler: "cosine"
+warmup_ratio: 0.03
+optimizer: "adamw_8bit"
+
+# Gradient tracking (extended tracker)
+gradient_ema_alpha: 0.9
+snapshot_interval: 500
+track_layers: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+# Reproducibility
+seed: 42

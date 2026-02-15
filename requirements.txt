@@ -1,0 +1,17 @@
+# Core
+torch>=2.0.0
+transformers>=4.36.0
+peft>=0.7.0
+bitsandbytes>=0.41.0
+datasets>=2.14.0
+
+# Experiment tracking & analysis
+wandb>=0.16.0
+scipy>=1.11.0
+seaborn>=0.13.0
+matplotlib>=3.8.0
+pandas>=2.0.0
+
+# Training
+accelerate>=0.25.0
+sentencepiece>=0.1.99
